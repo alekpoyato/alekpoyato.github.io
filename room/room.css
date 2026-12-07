@@ -1,0 +1,237 @@
+/* The study: one illustrated scene built from layered inline SVG pieces.
+   Each piece is positioned with percentages, so the same drawing can be
+   rearranged for wide screens and for phones (see the media query below). */
+
+:root {
+  --cream: #efe4c8;
+  --ink: #2a2218;
+  --amber: #ffd58a;
+  --wood-dark: #33241a;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #14110d;
+  color: var(--cream);
+  font-family: 'Monaco', monospace;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the scene ---------- */
+
+.room {
+  position: relative;
+  /* as large as fits, but never so small that objects become tiny */
+  width: min(100vw, max(calc(100vh * 1.6), 640px));
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  --floor: 64%;        /* where the back wall meets the floor */
+  --corner: 83.1%;     /* helper for the side wall's slanted bottom edge */
+}
+
+.room svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.wall, .sidewall, .floor, .baseboard, .rug, .piece, .vignette { position: absolute; }
+
+.wall {
+  inset: 0 0 auto 0;
+  height: var(--floor);
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.055) 0 2px, transparent 2px 46px),
+    linear-gradient(#414229, #5a5b3c 62%, #4b4c33);
+}
+
+.sidewall {
+  left: 0; top: 0;
+  width: 11%;
+  height: calc(var(--floor) + 13%);
+  clip-path: polygon(0 0, 100% 0, 100% var(--corner), 0 100%);
+  background: linear-gradient(90deg, #3d3e29, #2c2d1d);
+}
+
+.floor { inset: var(--floor) 0 0 0; }
+.floor svg { height: 100%; }
+
+.baseboard {
+  left: 11%; right: 0;
+  top: calc(var(--floor) - 1.8%);
+  height: 1.8%;
+  background: linear-gradient(#4b3524, #2c1e14);
+}
+
+.rug {
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #6d3b30 0 52%, #8a6a35 53% 57%, #5a2f27 58% 100%);
+  opacity: .8;
+}
+
+.vignette {
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 48% 55%, transparent 38%, rgba(10,8,5,.6) 100%);
+  z-index: 8;
+}
+
+/* lamplight: lives inside the desk piece so it moves with the lamp */
+.glow {
+  position: absolute;
+  left: -47%; top: -46%;
+  width: 130%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(circle, rgba(255,205,130,.42), rgba(255,190,110,.14) 42%, transparent 68%);
+  mix-blend-mode: screen;
+  animation: lamp 7s ease-in-out infinite;
+}
+
+/* ---------- wide layout (default) ---------- */
+
+.rug      { left: 30%;   top: 84%;   width: 50%; height: 13%; }
+.window   { left: 14%;   top: 9%;    width: 22%;  z-index: 1; }
+.photos   { left: 42%;   top: 8%;    width: 23%;  z-index: 2; }
+.math     { left: 68.5%; top: 13%;   width: 8.5%; z-index: 1; }
+.shelf    { left: 78%;   top: 12%;   width: 20%;  z-index: 1; }
+.stack    { left: 12%;   top: 71.6%; width: 17%;  z-index: 3; }
+.record   { left: 26.5%; top: 72%;   width: 11%;  z-index: 3; }
+.desk     { left: 37%;   top: 38.3%; width: 36%;  z-index: 4; }
+.cabinet  { left: 75%;   top: 47%;   width: 22%;  z-index: 5; }
+
+/* ---------- the three doors ---------- */
+
+.hot {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+.hot svg { transition: filter .25s ease, transform .25s ease; }
+
+.notebook { position: absolute; left: 36%; top: 41%; width: 40%; min-height: 44px; }
+.tv       { position: absolute; left: 14%; top: .5%; width: 72%; }
+.tv svg   { filter: drop-shadow(0 0 14px rgba(150,195,205,.3)); }
+
+.label {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, 6px) rotate(-2deg);
+  padding: .15em .8em;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: clamp(13px, 1.15vw, 17px);
+  line-height: 1.6;
+  white-space: nowrap;
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.45);
+  opacity: .86;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.photos .label { transform: translate(-50%, -4px) rotate(1.5deg); }
+
+.hot:hover svg,
+.hot:focus-visible svg {
+  filter: brightness(1.22) drop-shadow(0 0 12px rgba(255,214,150,.6));
+  transform: translateY(-1.5%) rotate(-.6deg);
+}
+.hot:hover .label,
+.hot:focus-visible .label {
+  opacity: 1;
+  transform: translate(-50%, 2px) rotate(0deg);
+}
+.photos:hover .label,
+.photos:focus-visible .label { transform: translate(-50%, -8px) rotate(0deg); }
+
+.hot:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 5px;
+}
+
+/* touchscreens: no hover, so labels are always at full strength */
+@media (hover: none) {
+  .label { opacity: 1; }
+}
+
+/* ---------- small moving details ---------- */
+
+.flicker    { animation: tv 5s steps(1) infinite; }
+.float-book { animation: drift 6s ease-in-out infinite; }
+
+@keyframes lamp  { 0%, 100% { opacity: 1; } 47% { opacity: .9; } 53% { opacity: .96; } }
+@keyframes tv    { 0%, 100% { opacity: 1; } 31% { opacity: .9; } 34% { opacity: 1; } 71% { opacity: .93; } 73% { opacity: 1; } }
+@keyframes drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .glow, .flicker, .float-book { animation: none; }
+  .hot svg, .label { transition: none; }
+  .hot:hover svg, .hot:focus-visible svg {
+    transform: none;
+    filter: brightness(1.22) drop-shadow(0 0 12px rgba(255,214,150,.6));
+  }
+}
+
+/* ---------- words around the scene ---------- */
+
+.back {
+  position: absolute;
+  left: 1.2%; top: 1.5%;
+  z-index: 9;
+  padding: .5em .7em;
+  color: var(--cream);
+  font-size: 13px;
+  text-decoration: none;
+  opacity: .75;
+  border-radius: 4px;
+}
+.back:hover, .back:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+
+.back:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* ---------- phones and tall windows: same pieces, stacked ---------- */
+
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  body { justify-content: flex-start; }
+
+  .room {
+    width: min(100vw, 560px);
+    aspect-ratio: 10 / 16;
+    --floor: 58%;
+    --corner: 81.7%;
+  }
+
+  .rug      { left: 20%; top: 72%;   width: 76%; height: 11%; }
+  .window   { left: 14%; top: 6.5%;  width: 39%; }
+  .photos   { left: 56%; top: 6%;    width: 41%; }
+  .math     { left: 68%; top: 30.5%; width: 16%; }
+  .shelf    { left: 14%; top: 33.5%; width: 34%; }
+  .desk     { left: 33%; top: 41.5%; width: 66%; }
+  .cabinet  { left: 3%;  top: 60.9%; width: 46%; z-index: 6; }
+  .stack    { left: 46%; top: 79.5%; width: 37%; z-index: 6; }
+  .record   { left: 79%; top: 81.5%; width: 21%; z-index: 6; }
+
+  .label { font-size: 14px; }
+  .back { font-size: 14px; padding: .85em .8em; }
+}

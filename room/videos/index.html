@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos — Alek Poyato</title>
+  <meta name="description" content="Videos, each with a title and a short caption.">
+  <link rel="stylesheet" href="../pages.css">
+</head>
+<body>
+  <main class="wide">
+    <nav class="trail" aria-label="Breadcrumb">
+      <a href="../index.html">← Back to the room</a>
+    </nav>
+
+    <h1>Videos</h1>
+    <p class="intro">The old television on the cabinet.</p>
+
+    <!--
+      TO ADD A VIDEO
+      Copy one whole <figure class="video">…</figure> block, then replace the
+      <div class="screen is-placeholder">…</div> line with ONE of these:
+
+      A YouTube video (free, and keeps this repository small):
+        <div class="screen">
+          <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+                  title="Title of the video" loading="lazy" allowfullscreen></iframe>
+        </div>
+        (VIDEO_ID is the part after "v=" in the YouTube address.)
+
+      A video file you upload into this folder (keep files small; GitHub
+      refuses files over 100 MB):
+        <div class="screen">
+          <video controls preload="metadata" src="my-video.mp4"></video>
+        </div>
+
+      Then write the title in <h2> and the caption in <p>, and delete the
+      placeholder blocks you no longer need.
+    -->
+    <div class="videos">
+      <figure class="video">
+        <div class="screen is-placeholder"><span><span class="placeholder-tag">Placeholder</span><br>No video here yet</span></div>
+        <figcaption>
+          <h2>Video title goes here</h2>
+          <p>A short caption goes here.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="video">
+        <div class="screen is-placeholder"><span><span class="placeholder-tag">Placeholder</span><br>No video here yet</span></div>
+        <figcaption>
+          <h2>Video title goes here</h2>
+          <p>A short caption goes here.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <footer>
+    <a href="../index.html">The room</a> · <a href="../journal/index.html">Journal</a> · <a href="../pictures/index.html">Pictures</a> · <a href="../../index.html">Home</a>
+  </footer>
+</body>
+</html>

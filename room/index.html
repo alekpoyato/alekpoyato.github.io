@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The study — Alek Poyato</title>
+  <meta name="description" content="A lamplit study. The notebook, the television and the photographs each lead somewhere.">
+  <link rel="stylesheet" href="room.css">
+</head>
+<body>
+  <!--
+    HOW THIS PAGE WORKS
+    The room is not one image. It is a stack of small inline SVG drawings
+    ("pieces"), each placed with percentages in room.css.
+    Three of them are links:  .photos  .notebook  .tv
+    To change where one goes, edit its href below.
+    To change its label, edit the text in its <span class="label">.
+    To move or resize a piece, edit its left / top / width in room.css
+    (once in the wide layout, once in the phone layout near the bottom).
+  -->
+
+  <main class="room">
+    <h1 class="sr-only">Alek’s study</h1>
+    <a class="back" href="../index.html">← Back home</a>
+
+    <!-- ===== walls and floor (decorative) ===== -->
+    <div class="wall"></div>
+    <div class="floor">
+      <svg viewBox="0 0 1600 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="floorFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4c3321"/><stop offset="1" stop-color="#27190f"/>
+          </linearGradient>
+        </defs>
+        <rect width="1600" height="360" fill="url(#floorFill)"/>
+        <path stroke="#1d130b" stroke-width="2" opacity=".55" fill="none" d="M80 0L-720 360M170 0L-530 360M260 0L-340 360M350 0L-150 360M440 0L40 360M530 0L230 360M620 0L420 360M710 0L610 360M800 0L800 360M890 0L990 360M980 0L1180 360M1070 0L1370 360M1160 0L1560 360M1250 0L1750 360M1340 0L1940 360M1430 0L2130 360M1520 0L2320 360"/>
+      </svg>
+    </div>
+    <div class="sidewall"></div>
+    <div class="baseboard"></div>
+    <div class="rug"></div>
+
+    <!-- ===== window (decorative) ===== -->
+    <div class="piece window">
+      <svg viewBox="0 0 360 380" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0d1736"/><stop offset=".7" stop-color="#1f2f63"/><stop offset="1" stop-color="#3a4a80"/>
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="348" height="338" rx="3" fill="#33241a"/>
+        <rect x="24" y="24" width="312" height="302" fill="url(#sky)"/>
+        <g fill="#e8e6d4">
+          <circle cx="60" cy="58" r="1.6"/><circle cx="118" cy="44" r="1.2"/><circle cx="150" cy="96" r="1.5"/>
+          <circle cx="200" cy="52" r="1.3"/><circle cx="296" cy="64" r="1.6"/><circle cx="312" cy="150" r="1.2"/>
+          <circle cx="52" cy="128" r="1.3"/><circle cx="214" cy="204" r="1.4"/><circle cx="276" cy="212" r="1.1"/>
+          <circle cx="140" cy="226" r="1.2"/><circle cx="70" cy="220" r="1.5"/>
+        </g>
+        <!-- two moons: the slightly strange part -->
+        <circle cx="240" cy="104" r="30" fill="#ece5c6"/>
+        <circle cx="252" cy="96" r="27" fill="#131e45"/>
+        <circle cx="100" cy="146" r="8" fill="#c9d2e6"/>
+        <path d="M24 326V282Q70 252 120 274T210 264T336 252V326Z" fill="#0a1026"/>
+        <rect x="150" y="283" width="3" height="4" fill="#ffd58a"/>
+        <rect x="175" y="24" width="10" height="302" fill="#33241a"/>
+        <rect x="24" y="168" width="312" height="10" fill="#33241a"/>
+        <rect x="0" y="0" width="360" height="7" rx="3" fill="#2a1c12"/>
+        <path d="M2 6H74Q60 120 68 204Q74 292 42 354H2Z" fill="#6b5f33"/>
+        <path d="M24 8Q18 150 28 340M48 8Q40 160 52 300" stroke="#4f4625" stroke-width="3" fill="none" opacity=".7"/>
+        <rect x="0" y="342" width="360" height="16" rx="2" fill="#4b3524"/>
+        <rect x="6" y="358" width="348" height="6" fill="#000" opacity=".22"/>
+      </svg>
+    </div>
+
+    <!-- ===== PICTURES: photographs pinned to the wall (link) ===== -->
+    <a class="piece photos hot" href="pictures/index.html">
+      <svg viewBox="0 0 380 300" aria-hidden="true" focusable="false">
+        <g transform="translate(18 34) rotate(-6)">
+          <rect width="110" height="130" fill="#efe6cf"/>
+          <rect x="9" y="9" width="92" height="92" fill="#7d8f98"/>
+          <rect x="9" y="62" width="92" height="39" fill="#3f5560"/>
+          <circle cx="72" cy="42" r="10" fill="#e9c98a"/>
+          <circle cx="55" cy="4" r="4.5" fill="#a33660"/>
+        </g>
+        <g transform="translate(140 12) rotate(4)">
+          <rect width="122" height="102" fill="#f1e8d2"/>
+          <rect x="8" y="8" width="106" height="72" fill="#8a7648"/>
+          <path d="M8 80V58Q36 36 62 54T114 44V80Z" fill="#4b4a2e"/>
+          <circle cx="61" cy="4" r="4.5" fill="#a33660"/>
+        </g>
+        <g transform="translate(266 44) rotate(-3)">
+          <rect width="100" height="124" fill="#ede3c9"/>
+          <rect x="8" y="8" width="84" height="88" fill="#2b3350"/>
+          <circle cx="66" cy="32" r="9" fill="#dcd6ba"/>
+          <path d="M30 96V62M30 62l-12 16M30 66l13 12M30 74l-9 10" stroke="#11162a" stroke-width="3" fill="none"/>
+          <circle cx="50" cy="4" r="4.5" fill="#a33660"/>
+        </g>
+        <g transform="translate(66 168) rotate(5)">
+          <rect width="118" height="106" fill="#f1e8d2"/>
+          <rect x="8" y="8" width="102" height="76" fill="#8f5d3e"/>
+          <rect x="46" y="30" width="26" height="54" fill="#2a1c12"/>
+          <rect x="52" y="36" width="14" height="18" fill="#ffd58a" opacity=".8"/>
+          <circle cx="59" cy="4" r="4.5" fill="#a33660"/>
+        </g>
+        <g transform="translate(214 166) rotate(-7)">
+          <rect width="120" height="118" fill="#efe6cf"/>
+          <rect x="8" y="8" width="104" height="88" fill="#5d6b4a"/>
+          <circle cx="44" cy="52" r="20" fill="#39432d"/><circle cx="76" cy="46" r="26" fill="#465237"/>
+          <circle cx="60" cy="4" r="4.5" fill="#a33660"/>
+        </g>
+      </svg>
+      <span class="label">Pictures</span>
+    </a>
+
+    <!-- ===== pencilled diagram (decorative) ===== -->
+    <div class="piece math">
+      <svg viewBox="0 0 160 190" aria-hidden="true" focusable="false">
+        <defs>
+          <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0 0L7 3.5L0 7" fill="none" stroke="#5f5a50" stroke-width="1"/>
+          </marker>
+        </defs>
+        <g transform="rotate(3 80 95)">
+          <rect x="10" y="12" width="140" height="168" fill="#ece2c6"/>
+          <g fill="none" stroke="#5f5a50" stroke-width="1.3" stroke-linecap="round">
+            <ellipse cx="80" cy="66" rx="52" ry="28"/>
+            <path d="M52 64Q80 82 108 64"/><path d="M61 69Q80 57 99 69"/>
+            <ellipse cx="80" cy="66" rx="40" ry="18" stroke-dasharray="3 3"/>
+            <ellipse cx="80" cy="84" rx="6" ry="10"/>
+            <path d="M52 126H106" marker-end="url(#arrow)"/>
+            <path d="M46 134L70 156" marker-end="url(#arrow)"/>
+            <path d="M114 134L90 156" marker-end="url(#arrow)"/>
+          </g>
+          <g font-family="Monaco, monospace" font-size="11" fill="#5f5a50">
+            <text x="38" y="130">A</text><text x="112" y="130">B</text><text x="76" y="170">C</text>
+            <text x="76" y="121" font-size="9">f</text>
+          </g>
+          <circle cx="80" cy="16" r="4" fill="#8a6a35"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- ===== shelf with a handless clock (decorative) ===== -->
+    <div class="piece shelf">
+      <svg viewBox="0 0 340 150" aria-hidden="true" focusable="false">
+        <rect x="20" y="38" width="18" height="80" fill="#6b2f2a"/>
+        <rect x="40" y="26" width="14" height="92" fill="#3d4a3a"/>
+        <rect x="56" y="18" width="24" height="100" fill="#c9b98a"/>
+        <rect x="56" y="34" width="24" height="3" fill="#8a6a35"/><rect x="56" y="98" width="24" height="3" fill="#8a6a35"/>
+        <rect x="82" y="42" width="16" height="76" fill="#7a5636"/>
+        <rect x="100" y="30" width="20" height="88" fill="#2f3a55"/>
+        <rect x="124" y="34" width="16" height="84" fill="#8a6a35" transform="rotate(14 132 118)"/>
+        <circle cx="200" cy="94" r="21" fill="#efe4c8" stroke="#33241a" stroke-width="5"/>
+        <circle cx="200" cy="94" r="2.5" fill="#33241a"/>
+        <path d="M252 84H300L292 118H260Z" fill="#9a5b3a"/>
+        <g fill="none" stroke="#6f7a45" stroke-width="3" stroke-linecap="round">
+          <path d="M270 84Q262 60 276 44"/><path d="M282 84Q296 66 288 50"/>
+          <path d="M296 88Q322 96 318 140"/>
+        </g>
+        <g fill="#6f7a45">
+          <ellipse cx="277" cy="42" rx="9" ry="5" transform="rotate(-40 277 42)"/>
+          <ellipse cx="288" cy="48" rx="9" ry="5" transform="rotate(30 288 48)"/>
+          <ellipse cx="320" cy="112" rx="8" ry="4.5" transform="rotate(70 320 112)"/>
+          <ellipse cx="316" cy="140" rx="8" ry="4.5" transform="rotate(100 316 140)"/>
+        </g>
+        <rect x="0" y="118" width="340" height="12" fill="#4b3524"/>
+        <path d="M44 130v18l-16-18zM296 130v18l16-18z" fill="#33241a"/>
+      </svg>
+    </div>
+
+    <!-- ===== books on the floor (decorative) ===== -->
+    <div class="piece stack">
+      <svg viewBox="0 0 300 240" aria-hidden="true" focusable="false">
+        <ellipse cx="150" cy="232" rx="145" ry="8" fill="#000" opacity=".3"/>
+        <rect x="20" y="196" width="250" height="34" rx="3" fill="#3d4a3a"/>
+        <rect x="36" y="166" width="220" height="30" rx="3" fill="#7a3b2e"/>
+        <rect x="14" y="140" width="240" height="26" rx="3" fill="#c9b98a"/>
+        <rect x="44" y="112" width="200" height="28" rx="3" fill="#2f3a55"/>
+        <rect x="30" y="90" width="216" height="22" rx="3" fill="#8a6a35"/>
+        <g fill="#000" opacity=".18">
+          <rect x="40" y="196" width="4" height="34"/><rect x="238" y="166" width="4" height="30"/>
+          <rect x="56" y="112" width="4" height="28"/><rect x="232" y="90" width="4" height="22"/>
+        </g>
+        <!-- spine titles: edit the text between > and </text> to rename a book -->
+        <g font-family="Monaco, monospace" font-size="12" letter-spacing="1" fill="#efe4c8">
+          <text x="56" y="218">GÖDEL, ESCHER, BACH</text>
+          <text x="52" y="186">GRAVITY’S RAINBOW</text>
+          <text x="28" y="158" fill="#3a2819">THE CRYING OF LOT 49</text>
+          <text x="92" y="131">STEPPENWOLF</text>
+          <text x="46" y="106" fill="#2a1c12">LOVE &amp; MATH</text>
+        </g>
+        <ellipse cx="150" cy="89" rx="72" ry="3" fill="#000" opacity=".3"/>
+        <!-- the top book does not quite touch the pile -->
+        <g class="float-book">
+          <g transform="rotate(-5 147 58)">
+            <rect x="62" y="46" width="170" height="24" rx="3" fill="#5a5a35"/>
+            <rect x="74" y="46" width="4" height="24" fill="#000" opacity=".18"/>
+            <text x="88" y="62.5" font-family="Monaco, monospace" font-size="12" letter-spacing="1" fill="#efe4c8">ABSTRACT ALGEBRA</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- ===== a record leaning by the books (decorative) ===== -->
+    <div class="piece record">
+      <svg viewBox="0 0 220 220" aria-hidden="true" focusable="false">
+        <ellipse cx="110" cy="206" rx="96" ry="7" fill="#000" opacity=".3"/>
+        <g transform="rotate(-8 110 110)">
+          <circle cx="150" cy="106" r="66" fill="#14110e"/>
+          <g fill="none" stroke="#2f2a24" stroke-width="1.5">
+            <circle cx="150" cy="106" r="56"/><circle cx="150" cy="106" r="46"/><circle cx="150" cy="106" r="36"/>
+          </g>
+          <circle cx="150" cy="106" r="20" fill="#a8572f"/><circle cx="150" cy="106" r="3" fill="#efe4c8"/>
+          <rect x="16" y="32" width="150" height="150" rx="2" fill="#77703f"/>
+          <rect x="26" y="42" width="130" height="130" fill="none" stroke="#c9b98a" stroke-width="1.5" opacity=".45"/>
+          <circle cx="91" cy="88" r="27" fill="#c9a24a" opacity=".9"/>
+          <g fill="none" stroke="#efe4c8" stroke-width="3" stroke-linecap="round" opacity=".7">
+            <path d="M40 130q13-9 26 0t26 0t26 0t26 0"/><path d="M40 144q13-9 26 0t26 0t26 0t26 0"/><path d="M40 158q13-9 26 0t26 0t26 0t26 0"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- ===== desk, lamp and the notebook ===== -->
+    <div class="piece desk">
+      <div class="glow"></div>
+      <svg viewBox="0 0 600 560" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="deskTop" cx="110" cy="264" r="430" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b08652"/><stop offset="1" stop-color="#5f4229"/>
+          </radialGradient>
+          <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffd58a" stop-opacity=".34"/><stop offset="1" stop-color="#ffd58a" stop-opacity=".04"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="300" cy="552" rx="300" ry="9" fill="#000" opacity=".3"/>
+        <rect x="66" y="374" width="14" height="150" fill="#24170e"/><rect x="520" y="374" width="14" height="150" fill="#24170e"/>
+        <rect x="28" y="374" width="24" height="180" fill="#4a321f"/><rect x="548" y="374" width="24" height="180" fill="#4a321f"/>
+        <rect x="18" y="310" width="564" height="66" fill="#5a3e26"/>
+        <rect x="40" y="322" width="240" height="42" rx="2" fill="#654628" stroke="#3a2819" stroke-width="2"/>
+        <rect x="320" y="322" width="240" height="42" rx="2" fill="#654628" stroke="#3a2819" stroke-width="2"/>
+        <circle cx="160" cy="343" r="5" fill="#b08a4a"/><circle cx="440" cy="343" r="5" fill="#b08a4a"/>
+        <rect x="0" y="290" width="600" height="22" fill="#4a321f"/>
+        <polygon points="40,236 560,236 600,290 0,290" fill="url(#deskTop)"/>
+        <!-- lamp -->
+        <polygon points="52,134 168,134 340,290 -60,290" fill="url(#cone)"/>
+        <ellipse cx="110" cy="258" rx="38" ry="9" fill="#8a6a35"/>
+        <rect x="107" y="132" width="6" height="126" fill="#6f5529"/>
+        <polygon points="50,132 170,132 146,64 74,64" fill="#6f7440"/>
+        <polygon points="50,132 80,132 92,64 74,64" fill="#8b9052" opacity=".6"/>
+        <ellipse cx="110" cy="132" rx="60" ry="7" fill="#ffe9b0"/>
+        <!-- ink, mug, pencil -->
+        <rect x="186" y="226" width="22" height="24" rx="2" fill="#1c2238"/><rect x="191" y="218" width="12" height="9" fill="#33241a"/>
+        <rect x="500" y="214" width="30" height="36" rx="3" fill="#3f4a55"/>
+        <path d="M530 222q14 2 12 13q-2 9-12 9" fill="none" stroke="#3f4a55" stroke-width="5"/>
+        <path d="M468 278L540 268" stroke="#c9a24a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M468 278l-8 1" stroke="#2a2218" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+
+      <!-- JOURNAL: the open notebook (link) -->
+      <a class="notebook hot" href="journal/index.html">
+        <svg viewBox="0 0 240 70" aria-hidden="true" focusable="false">
+          <polygon points="0,56 120,68 240,56 236,50 120,60 4,50" fill="#4f2a23"/>
+          <polygon points="120,12 26,8 6,54 120,62" fill="#f1e7cc"/>
+          <polygon points="120,12 214,8 234,54 120,62" fill="#e6dabb"/>
+          <path d="M120 12V62" stroke="#b9ab86" stroke-width="2"/>
+          <g stroke="#7d745f" stroke-width="1.3" stroke-linecap="round" opacity=".8">
+            <path d="M36 18L108 21M32 27L108 30M28 36L96 39M24 45L108 48"/>
+            <path d="M132 21L204 18M132 30L190 27M132 39L212 36"/>
+          </g>
+          <path d="M150 58l2 10 5-4 4 5-1-12" fill="#a33660"/>
+        </svg>
+        <span class="label">Journal</span>
+      </a>
+    </div>
+
+    <!-- ===== low cabinet and the television ===== -->
+    <div class="piece cabinet">
+      <svg viewBox="0 0 360 440" aria-hidden="true" focusable="false">
+        <ellipse cx="180" cy="434" rx="180" ry="8" fill="#000" opacity=".3"/>
+        <polygon points="34,390 54,390 48,434 40,434" fill="#33241a"/>
+        <polygon points="306,390 326,390 320,434 312,434" fill="#33241a"/>
+        <rect x="8" y="270" width="344" height="122" rx="4" fill="#5d4129"/>
+        <rect x="22" y="284" width="152" height="94" rx="2" fill="#6a4a2e" stroke="#3a2819" stroke-width="2"/>
+        <rect x="186" y="284" width="152" height="94" rx="2" fill="#6a4a2e" stroke="#3a2819" stroke-width="2"/>
+        <circle cx="160" cy="331" r="6" fill="#2a1c12"/><circle cx="200" cy="331" r="6" fill="#2a1c12"/>
+        <polygon points="14,250 346,250 360,272 0,272" fill="#7a5636"/>
+      </svg>
+
+      <!-- VIDEOS: the old television (link) -->
+      <a class="tv hot" href="videos/index.html">
+        <svg viewBox="0 0 260 250" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="tvGlow" cx=".45" cy=".4" r=".75">
+              <stop offset="0" stop-color="#c9d9d6"/><stop offset=".55" stop-color="#6f8890"/><stop offset="1" stop-color="#34454d"/>
+            </radialGradient>
+            <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+              <rect width="4" height="1.4" fill="#000" opacity=".16"/>
+            </pattern>
+          </defs>
+          <path d="M130 68L78 8M130 68L196 14" stroke="#9a8f7a" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="78" cy="8" r="4" fill="#9a8f7a"/><circle cx="196" cy="14" r="4" fill="#9a8f7a"/>
+          <ellipse cx="130" cy="67" rx="18" ry="5" fill="#33241a"/>
+          <rect x="8" y="66" width="244" height="172" rx="16" fill="#6b4c30"/>
+          <rect x="20" y="78" width="164" height="148" rx="18" fill="#2a1c12"/>
+          <g class="flicker">
+            <rect x="28" y="86" width="148" height="132" rx="22" fill="url(#tvGlow)"/>
+            <circle cx="122" cy="128" r="11" fill="#eef3ee" opacity=".55"/>
+            <circle cx="74" cy="152" r="4" fill="#eef3ee" opacity=".45"/>
+            <path d="M30 196Q70 176 104 188T174 180V200Q174 218 154 218H50Q30 218 30 200Z" fill="#22303a" opacity=".6"/>
+            <rect x="28" y="86" width="148" height="132" rx="22" fill="url(#scan)"/>
+          </g>
+          <circle cx="218" cy="112" r="13" fill="#c9b98a" stroke="#33241a" stroke-width="3"/><path d="M218 112V102" stroke="#33241a" stroke-width="3"/>
+          <circle cx="218" cy="152" r="13" fill="#c9b98a" stroke="#33241a" stroke-width="3"/><path d="M218 152L226 146" stroke="#33241a" stroke-width="3"/>
+          <path d="M202 184H234M202 194H234M202 204H234M202 214H234" stroke="#33241a" stroke-width="3" stroke-linecap="round"/>
+          <rect x="30" y="238" width="22" height="8" fill="#33241a"/><rect x="208" y="238" width="22" height="8" fill="#33241a"/>
+        </svg>
+        <span class="label">Videos</span>
+      </a>
+    </div>
+
+    <div class="vignette"></div>
+  </main>
+</body>
+</html>

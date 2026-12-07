@@ -32,6 +32,12 @@ footer { margin-top: 40px; font-size: 14px; color: var(--muted); }
 .back { display: inline-block; margin-bottom: 26px; }
 .note { color: var(--muted); font-style: italic; }
 
+/* The homepage portrait links to the study (room/index.html). */
+.portrait-link { display: inline-block; line-height: 0; margin-bottom: 8px; }
+.portrait-link img { transition: filter .2s ease; }
+.portrait-link:hover img { filter: brightness(1.08); }
+@media (prefers-reduced-motion: reduce) { .portrait-link img { transition: none; } }
+
 @media (max-width: 600px) {
   body { padding: 28px 22px; }
   h1 { font-size: 30px; }
