@@ -181,9 +181,58 @@ body {
 @keyframes tv    { 0%, 100% { opacity: 1; } 31% { opacity: .9; } 34% { opacity: 1; } 71% { opacity: .93; } 73% { opacity: 1; } }
 @keyframes drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 
+/* ---------- the hidden post horn and the mail car ---------- */
+
+.horn {
+  position: absolute;
+  left: 2.6%; top: 41%;
+  width: 4.6%;
+  min-width: 44px; min-height: 44px;
+  z-index: 7;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #a39a78;
+  opacity: .38;
+  cursor: pointer;
+  border-radius: 6px;
+  transform: rotate(-8deg);
+  transition: opacity .25s ease, color .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.horn:hover, .horn:focus-visible, .room.crash .horn { opacity: 1; color: var(--amber); }
+.horn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+.crashsite {
+  left: 11.5%; top: 44%; width: 27%;
+  z-index: 2;
+  visibility: hidden;
+  pointer-events: none;
+}
+.room.crash .crashsite { visibility: visible; }
+.room.crash { animation: shake .55s linear; }
+
+.dust { opacity: 0; }
+
+.room.crash .hole      { transform-origin: 150px 110px; animation: burst .35s .1s cubic-bezier(.2,1.6,.4,1) both; }
+.room.crash .dust      { transform-origin: 200px 190px; animation: puff 1.3s .15s ease-out both; }
+.room.crash .truck     { animation: drive .9s .3s cubic-bezier(.2,.9,.3,1.12) both; }
+.room.crash .rubble    { animation: tumble .5s .25s ease-in both; }
+.room.crash .env       { transform-box: fill-box; transform-origin: center; animation: flutter .9s .9s ease-out both; }
+.room.crash .e2        { animation-delay: 1.05s; }
+.room.crash .e3        { animation-delay: 1.2s; }
+
+@keyframes shake   { 0%, 100% { transform: none; } 15% { transform: translate(-6px, 3px); } 30% { transform: translate(5px, -3px); } 45% { transform: translate(-4px, -2px); } 60% { transform: translate(3px, 2px); } 80% { transform: translate(-2px, 1px); } }
+@keyframes burst   { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes puff    { 0% { opacity: 0; transform: scale(.3); } 25% { opacity: .55; } 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes drive   { from { transform: translateX(-340px); } to { transform: translateX(0); } }
+@keyframes tumble  { from { opacity: 0; transform: translateY(-60px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes flutter { from { opacity: 0; transform: translate(-90px, 50px) rotate(-120deg) scale(.3); } to { opacity: 1; transform: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   .glow, .flicker, .float-book { animation: none; }
-  .hot svg, .label { transition: none; }
+  .room.crash, .room.crash .crashsite * { animation: none; }   /* the car is simply there */
+  .hot svg, .label, .horn { transition: none; }
   .hot:hover svg, .hot:focus-visible svg {
     transform: none;
     filter: brightness(1.22) drop-shadow(0 0 12px rgba(255,214,150,.6));
@@ -231,6 +280,9 @@ body {
   .cabinet  { left: 3%;  top: 60.9%; width: 46%; z-index: 6; }
   .stack    { left: 46%; top: 79.5%; width: 37%; z-index: 6; }
   .record   { left: 79%; top: 81.5%; width: 21%; z-index: 6; }
+
+  .crashsite { left: 8%; top: 48.2%; width: 34%; }
+  .horn { left: .2%; top: 36%; }
 
   .label { font-size: 14px; }
   .back { font-size: 14px; padding: .85em .8em; }
