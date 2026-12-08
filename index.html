@@ -12,14 +12,11 @@
   <main>
     <!-- Replace the name and paragraphs with your own introduction. -->
     <h1>Alek Poyato</h1>
-    <!-- The portrait is a door: clicking it opens the study (room/index.html). -->
-    <a class="portrait-link" href="room/index.html" title="Step into the study" aria-label="A photo of me. Step into the study.">
-      <img
+    <img
         src="images/profile.jpeg"
         alt="A photo of me"
         style="width: 200px; max-width: 100%; height: auto;"
       >
-    </a>
 
     <p>I studied mathematics and psychology at Boston University and graduated in May 2026. Now I’m learning how to use math to answer questions I have about psychology and the world at large. I love Pynchon and the Beatles.</p>
     <p>This is my place to collect projects, writing, and things I’m learning.</p>
@@ -57,11 +54,28 @@
       </ul>
     </section>
 
+    <div class="page-bottom">
     <section>
       <h2>Contact</h2>
       <p><p><a href="mailto:alekpoyato@gmail.com">Email me</a></p></p>
     </section>
     <footer>Personal website</footer>
+    <!-- A passage through the homepage wall into the study. -->
+    <a class="wall-crack" href="room/index.html" aria-label="Crawl through the crack into the study">
+      <svg viewBox="0 0 150 120" aria-hidden="true" focusable="false">
+        <!-- A fracture in the white page, with no scene behind it. -->
+        <path d="M102 8L92 29 96 42 80 58 84 71 66 89 62 111L65 90 87 72 83 58 99 43 95 29Z" fill="#77736e"/>
+        <g fill="none" stroke="#b8b5b0" stroke-width=".65" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M81 58L65 53 57 40"/>
+          <path d="M85 72L103 78 111 91"/>
+          <path d="M66 89L49 94 43 105"/>
+          <path d="M94 29L108 24 114 14"/>
+        </g>
+        <path d="M100 43L84 59 88 73 66 91" fill="none" stroke="#e9e7e3" stroke-width="1"/>
+      </svg>
+    </a>
+    </div>
   </main>
 </body>
 </html>
+

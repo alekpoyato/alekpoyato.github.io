@@ -32,13 +32,16 @@ footer { margin-top: 40px; font-size: 14px; color: var(--muted); }
 .back { display: inline-block; margin-bottom: 26px; }
 .note { color: var(--muted); font-style: italic; }
 
-/* The homepage portrait links to the study (room/index.html). */
-.portrait-link { display: inline-block; line-height: 0; margin-bottom: 8px; }
-.portrait-link img { transition: filter .2s ease; }
-.portrait-link:hover img { filter: brightness(1.08); }
-@media (prefers-reduced-motion: reduce) { .portrait-link img { transition: none; } }
-
 @media (max-width: 600px) {
   body { padding: 28px 22px; }
   h1 { font-size: 30px; }
+}
+
+/* A small, quiet passage beside the contact details. */
+.page-bottom { position:relative; padding-right:110px; }
+.wall-crack { display:block; position:absolute; right:-12px; bottom:-10px; width:150px; text-decoration:none; }
+.wall-crack svg { display:block; width:100%; height:auto; }
+@media (max-width:600px) {
+  .page-bottom { padding-right:85px; }
+  .wall-crack { width:120px; right:-14px; bottom:-8px; }
 }
